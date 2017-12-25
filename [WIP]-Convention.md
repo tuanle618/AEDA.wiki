@@ -1,0 +1,35 @@
+# Convention
+## Name Convention
+Every title describes what the name of a function implies for its functionalaty. An asterix `*` means an arbitrary amount of characters. I propose the following conventions for our project:
+* [make* Functions](https://github.com/ptl93/AEDA/wiki/_new#make-functions)
+* [make* Report Functions](https://github.com/ptl93/AEDA/wiki/_new#makereport-functions)
+* [generate* Functions](https://github.com/ptl93/AEDA/wiki/_new#generate-functions)
+* [rmd*Plot Functions](https://github.com/ptl93/AEDA/wiki/_new#rmdplot-functions)
+* [plot* Functions](https://github.com/ptl93/AEDA/wiki/_new#plot-functions)
+* [write* Functions](https://github.com/ptl93/AEDA/wiki/_new#write-functions)
+
+***
+### `make*` Functions
+These functions most likely takes a S3-Object and some additional informations as input. They will always return a new S3-Object.
+
+### `make*Report` Functions
+These functions are like the normale make functions but should be the last make function before the you use the write function.
+
+***
+### `generate*` Functions
+These functions will generate code which will be placed in the rmd-files.
+
+***
+### `rmd*Plot` Functions
+These are plot functions which will be called inside of a rmd-file
+
+***
+### `plot*` Functions
+These are plot functions which will be called inside of a R-file
+
+***
+### `write*` Functions
+These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.
+
+
+
