@@ -7,7 +7,7 @@ Every title describes what the name of a function implies for its functionalaty.
 * [rmd*Plot Functions](https://github.com/ptl93/AEDA/wiki/_new#rmdplot-functions)
 * [plot* Functions](https://github.com/ptl93/AEDA/wiki/_new#plot-functions)
 * [write* Functions](https://github.com/ptl93/AEDA/wiki/_new#write-functions)
-
+* [Objects](https://github.com/ptl93/AEDA/wiki/Convention/_new#objects)
 ***
 ### `make*` Functions
 These functions most likely takes a S3-Object and some additional informations as input. They will always return a new S3-Object.
@@ -31,5 +31,8 @@ These are plot functions which will be called inside of a R-file
 ### `write*` Functions
 These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.
 
+***
+### `Objects`
+Objects will be named like Functions but starting with a capital letter: `AnExampleObject`
 
 
