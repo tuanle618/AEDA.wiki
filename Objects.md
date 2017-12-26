@@ -33,8 +33,8 @@ New attributes:
 ## *Report
 The astrix `*` is probably a shorter version of the `type` attribute (from the Task). Again dont let this object inherit from its predecessor. Simply add the new information and make new object.
 New attributes:
-* `rmd.code`: Code (as string) which will be writen into the rmd-file
 * `report.id`: This ID will be used as variable name in the rmd-file to load the *Obj. For now I think a simple ID generation function will do the job.
+* `rmd.code`: Code (as string) which will be writen into the rmd-file. Since this is more or less static code: use the `report.id` as variable name to access the *Obj.
 * `...`
 
 
