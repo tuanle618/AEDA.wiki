@@ -12,3 +12,26 @@ Arguments:
 
 Return Value:  
 * [`Task`](https://github.com/ptl93/AEDA/wiki/Objects#task)
+
+### make*Task
+Makes a Task of specific type. ?Internally uses makeTask?  
+Arguments:
+* Probably all the arguments from make Task
+* `features`: selection of the columns which should be included in the analysis  
+
+Depending on the type:
+* `target`: The target of the analysis.
+* `method`: The used method of the analysis
+* `...`
+
+Return Value:
+* [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
+
+### make*
+Calculates the data for this specific task. Example: makeCorr will calculate the correlation Matrix for given features. I'm not sure if this function needs to be available for users.  
+Arguments:  
+* [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
+* `...`
+
+Return Value:
+* [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
