@@ -11,19 +11,19 @@ A `?` means I'm not sure if we really need this argument or attribute
 
 
 ## makeTask
-Arguments:
+**Arguments:**
 * `?id` or `?name`:  Just a name for the task. For now I have no idea if we will actually need this argument and attribute.
 * `data`: A data object, for now its a dataframe, with the data which should be explored.
 * `data.path = getwd()`: A path from where the data is loaded into the rmd-file.
 * `data.name`: A name under which the data will be loaded into the rmd-file. We could add a default value.
 * `?needed.pkgs = NULL`: Additional packages which need to be loaded. Im almost sure we dont need this as argument.
 
-Return Value:  
+**Return Value:**  
 * [`Task`](https://github.com/ptl93/AEDA/wiki/Objects#task)
 
 ## make*Task
 Makes a Task of specific type. ?Internally uses makeTask?  
-Arguments:
+**Arguments:**
 * Probably all the arguments from make Task
 * `features`: selection of the columns which should be included in the analysis  
 
@@ -32,42 +32,42 @@ Depending on the type:
 * `method`: The used method of the analysis
 * `...`
 
-Return Value:
+**Return Value:**
 * [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
 
 ## make*
 Calculates the data for this specific task. Example: makeCorr will calculate the correlation Matrix for given features. I'm not sure if this function needs to be available for users.  
-Arguments:  
+**Arguments:**  
 * [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
 * `...`
 
-Return Value:
+**Return Value:**
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
 
 ## make*Report
-Turns a [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj) into a [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report). It has to contain every needed information to write code into a rmd-file. The [`report.id`](https://github.com/ptl93/AEDA/wiki/Objects#report) is generated here.
-Arguments:  
+Turns a [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj) into a [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report). It has to contain every needed information to write code into a rmd-file. The [`report.id`](https://github.com/ptl93/AEDA/wiki/Objects#report) is generated here.  
+**Arguments:**  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
 * `...`
 
-Return Value:
+**Return Value:**
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 
 ## generate*
-These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function.
-Arguments:  
+These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function.  
+**Arguments:**  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
 * `report.id`: This id comes from the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function and is used/needed to access the right information in the rmd-file.
 * `...`
 
-Return Value:
+**Return Value:**
 * character `vector`. Each entry will be one line of code
 
 ## write*
-These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.
-Argument:
+These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.  
+**Arguments:**
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 * `...`
 
-Return Value:
+**Return Value:**
 * Not sure if it needs to return something.
