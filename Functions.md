@@ -53,4 +53,13 @@ Arguments:
 * `...`
 
 Return Value:
-* character `list` or character `vector`. Each entry will be one line of code
+* character `vector`. Each entry will be one line of code
+
+### write*
+These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.
+Argument:
+* [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
+* `...`
+
+Return Value:
+* Not sure if it needs to return something.
