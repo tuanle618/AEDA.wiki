@@ -46,10 +46,10 @@ Return Value:
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 
 ### generate*
-These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`]() function.
+These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function.
 Arguments:  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
-* `report.id`: This id comes from the [`make*Report`]() function and is used/needed to access the right information in the rmd-file.
+* `report.id`: This id comes from the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function and is used/needed to access the right information in the rmd-file.
 * `...`
 
 Return Value:
