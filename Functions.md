@@ -2,8 +2,10 @@
 Here I'm proposing functions or the concept of functions with their input arguemnts and their returns values.
 A `?` means I'm not sure if we really need this argument or attribute
 
-* [``]()
-* [``]()
+* [``](https://github.com/ptl93/AEDA/wiki/Functions#maketask)
+* [``](https://github.com/ptl93/AEDA/wiki/Functions#maketask-1)
+* [``](https://github.com/ptl93/AEDA/wiki/Functions#make)
+* [``](https://github.com/ptl93/AEDA/wiki/Functions#makereport)
 * [``]()
 * [``]()
 * [``]()
