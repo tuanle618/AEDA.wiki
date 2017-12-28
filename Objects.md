@@ -37,4 +37,7 @@ New attributes:
 * `rmd.code`: Code (as string) which will be writen into the rmd-file. Since this is more or less static code: use the `report.id` as variable name to access the *Obj.
 * `...`
 
+## PlotCode
+* `needed.pkgs`: char vector with all packages needed for the plot code
+* `plot.code`: Code for the plot as char vector. Each entry should be one line of code.
 
