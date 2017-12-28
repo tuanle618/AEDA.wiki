@@ -1,8 +1,15 @@
 # Introduction
 Here I'm proposing functions or the concept of functions with their input arguemnts and their returns values.
 A `?` means I'm not sure if we really need this argument or attribute
-## Tasks
-### makeTask
+
+* [``]()
+* [``]()
+* [``]()
+* [``]()
+* [``]()
+
+
+## makeTask
 Arguments:
 * `?id` or `?name`:  Just a name for the task. For now I have no idea if we will actually need this argument and attribute.
 * `data`: A data object, for now its a dataframe, with the data which should be explored.
@@ -13,7 +20,7 @@ Arguments:
 Return Value:  
 * [`Task`](https://github.com/ptl93/AEDA/wiki/Objects#task)
 
-### make*Task
+## make*Task
 Makes a Task of specific type. ?Internally uses makeTask?  
 Arguments:
 * Probably all the arguments from make Task
@@ -27,7 +34,7 @@ Depending on the type:
 Return Value:
 * [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
 
-### make*
+## make*
 Calculates the data for this specific task. Example: makeCorr will calculate the correlation Matrix for given features. I'm not sure if this function needs to be available for users.  
 Arguments:  
 * [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
@@ -36,7 +43,7 @@ Arguments:
 Return Value:
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
 
-### make*Report
+## make*Report
 Turns a [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj) into a [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report). It has to contain every needed information to write code into a rmd-file. The [`report.id`](https://github.com/ptl93/AEDA/wiki/Objects#report) is generated here.
 Arguments:  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
@@ -45,7 +52,7 @@ Arguments:
 Return Value:
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 
-### generate*
+## generate*
 These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function.
 Arguments:  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
@@ -55,7 +62,7 @@ Arguments:
 Return Value:
 * character `vector`. Each entry will be one line of code
 
-### write*
+## write*
 These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.
 Argument:
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
