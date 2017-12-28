@@ -35,3 +35,22 @@ Arguments:
 
 Return Value:
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
+
+### make*Report
+Turns a [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj) into a [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report). It has to contain every needed information to write code into a rmd-file. The [`report.id`](https://github.com/ptl93/AEDA/wiki/Objects#report) is generated here.
+Arguments:  
+* [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
+* `...`
+
+Return Value:
+* [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
+
+### generate*
+These functions will generate code which will be placed in the rmd-files. This function will probably be called inside the [`make*Report`]() function.
+Arguments:  
+* [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
+* `report.id`: This id comes from the [`make*Report`]() function and is used/needed to access the right information in the rmd-file.
+* `...`
+
+Return Value:
+* character `list` or character `vector`. Each entry will be one line of code
