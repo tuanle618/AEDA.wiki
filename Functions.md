@@ -62,7 +62,6 @@ These functions will generate code which will be placed in the rmd-files. This f
 
 **Return Value:**
 * [PlotCode](https://github.com/ptl93/AEDA/wiki/Objects#plotcode)
-* character `vector`. Each entry will be one line of code
 
 ## write*
 These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.  
