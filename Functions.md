@@ -8,6 +8,7 @@ A `?` means I'm not sure if we really need this argument or attribute
 * [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport)
 * [`generate*`](https://github.com/ptl93/AEDA/wiki/Functions#generate)
 * [`write*`](https://github.com/ptl93/AEDA/wiki/Functions#write)
+* [`finishReport`](https://github.com/ptl93/AEDA/wiki/Functions#finishReport)
 
 
 ## makeTask
@@ -70,4 +71,6 @@ These functions will use objects and additional information to create rmd-files 
 * `...`
 
 **Return Value:**
-* Not sure if it needs to return something.
+* Returns .rmd-file location.
+
+## finishReport*
