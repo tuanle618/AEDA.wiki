@@ -78,5 +78,6 @@ This function writes the MainReport.rmd file and corrensponding child rmd files.
 
 **Arguments:**
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
+
 **Return Value:**
-* Returns `NULL`
+* Returns `NULL`.
