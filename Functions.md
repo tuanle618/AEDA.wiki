@@ -78,6 +78,9 @@ This function writes the MainReport.rmd file and corrensponding child rmd files.
 
 **Arguments:**
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
+* `sub.dir = \Data_Report`
+* `save.mode = TRUE`
+
 
 **Return Value:**
 * Returns `NULL`.
