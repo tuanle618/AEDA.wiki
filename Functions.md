@@ -77,7 +77,6 @@ These functions will use objects and additional information to create rmd-files 
 This function writes the MainReport.rmd file and corrensponding child rmd files. Finally all .rmd childs are organized into the MainReort.rmd .
 
 **Arguments:**
-'* [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
+* [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 **Return Value:**
-
 * Returns `NULL`
