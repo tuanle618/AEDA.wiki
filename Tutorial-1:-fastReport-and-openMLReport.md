@@ -1,4 +1,29 @@
 In this section we will describe how to create an exploratory data analysis report with a dataset in R. 
 The fast version of our reporting function can analyze a data set which is stored in an R-environment (workspace) or through the [openML R API](https://github.com/openml/openml-r).
 
-#### `fastReport()`
+### `fastReport()`
+
+#### Code example:
+
+`finishReport(data = iris, target = "Species")`
+
+
+The `fastReport(data, target = NULL, reports = c("Basic", "CatSum", "Corr", "NumSum", "Cluster", "MDS", "PCA", "FA"), ...)` function computes by default a full EDA report containing the reports:
+
+1. Basic Data Summary [always computed]
+2. Categorical Data Summary [only computed if at least 1 categorical variable is in the data set]
+3. Numerical Data Summary [only computed if at least 1 numerical variable is in the data set]
+4. Corellation Analysis [only computed if at least 2 numerical variables are in the data set]
+5. Cluster Analysis [only computed if at least 2 numerical variables are in the data set]
+6. Multidimensional Scaling Analysis [only computed if at least 2 numerical variables are in the data set]
+7. Principal Component Analysis [only computed if at least 3 numerical variables are in the data set]
+8. Factor Analysis [only computed if at least 2 numerical variables are in the data set]
+
+As indicated above the function checks the inserted `data` according to its available data types.
+This means that, for example if no categorical variable is in the data set, the categorical data summary will not be computed.
+Note that with this call all default values for each report object will be used in order to create the final report.
+
+After executing `finishReport(data = iris, target = "Species")` you should see in your current directory a file called 
+**MainReport.rmd** and a subdirectory **Data_Report** which stores all reports (1-8). With `rmarkdown::render(MainReport.rmd)` you can create the HTML report. The MainReport.rmd file acts as a root file which calls its childs (in this case all report files 1-8) when rendering the final report. 
+If you want to change global settings (e.g add a specific [css styling](https://rmarkdown.rstudio.com/html_document_format.html))or add text you can change add code/content in the MainReport.rmd file. 
+In addition to that the user is able to add content/code or modify the chunk options for the single report files (1-8) as well by simply modifying the single report*.rmd files in the subdirectory, e.g **Data_Report/BasicReport1.rmd**.
