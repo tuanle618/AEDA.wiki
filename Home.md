@@ -23,7 +23,7 @@ Since we want to automate the process of exploratory data analysis, but still wa
 # **Tutorial**
 The easiest way to start with AEDA is to follow our Tutorial
 
-### **Tutorials**
+### **Tutorial**
 * 1) Creating a fast HTML report with one line
 * 2) Deploying an AEDA-Pipeline
 
