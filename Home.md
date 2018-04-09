@@ -18,7 +18,15 @@ The package offers several EDA-steps which the user can execute with a few lines
 
 Since we want to automate the process of exploratory data analysis, but still want to give the user freedom of choice with selecting the right algorithms for each EDA-step, there are two ways of creating an EDA-report.
 * Fast 1 click way through a function `fastReport(dataset)` 
-* Execution of an **EDA-Pipeline** from basic data summary until factor analysis, in which the user can modify parameters for each reporting "chunk".
+* Execution of an **AEDA-Pipeline** from basic data summary until factor analysis, in which the user can modify parameters for each reporting "chunk".
+
+# **Tutorial**
+The easiest way to start with AEDA is to follow our Tutorial
+
+### **Tutorials**
+* 1) Creating a fast HTML report with one line
+* 2) Deploying an AEDA-Pipeline
+
 
 ***
 
