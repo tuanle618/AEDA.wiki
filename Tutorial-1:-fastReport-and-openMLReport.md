@@ -5,7 +5,12 @@ The fast version of our reporting function can analyze a data set which is store
 
 #### Code example:
 
-`finishReport(data = iris, target = "Species")`
+``` 
+#load data into workspace
+data("iris")
+#create the final EDA report
+finishReport(data = iris, target = "Species")
+```
 
 
 The `fastReport(data, target = NULL, ...)` function computes by default a full EDA report containing the reports:
