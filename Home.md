@@ -1,5 +1,29 @@
 Welcome to the AEDA wiki!
-Content:
+
+# **Description**
+The purpose of this R package is to provide a flexible, fast and simple framework to conduct exploratory data analysis to create a final report.
+
+[Exploratory Data Analysis](https://en.wikipedia.org/wiki/Exploratory_data_analysis) is an approach to analyze data sets to summarize their main characteristics, often with visual methods.
+This process of diving into the data employs a variety of techniques in order to:
+1. maximize insight into a dataset
+2. uncover underlying structure
+3. extract important variables
+4. detect outliers and anomalies
+5. test underlying assumptions
+6. determine optimal factor settings
+
+Hence, EDA is often the first step into data analysis and one important part of a [machine learning pipeline](https://www.oreilly.com/ideas/ideas-on-interpreting-machine-learning). Although specific statistical methods can be used, like creating histograms or box plots, EDA is not a set of techniques or procedures, but rather a "philosophy" of approaches according to the [Engineering Statistics Handbook](https://www.itl.nist.gov/div898/handbook/eda/section1/eda11.htm). 
+
+The package offers several EDA-steps which the user can execute with a few lines of code. Basically we cover univariate non-graphical and graphical method as well as multivariate non-graphical and graphical methods.
+
+Since we want to automate the process of exploratory data analysis, but still want to give the user freedom of choice with selecting the right algorithms for each EDA-step, there are two ways of creating an EDA-report.
+* Fast 1 click way through a function `fastReport(dataset)` 
+* Execution of an **EDA-Pipeline** from basic data summary until factor analysis, in which the user can modify parameters for each reporting "chunk".
+
+***
+
+# **Coding Stucture**
+The following links cover the general coding structure and object declaration for our EDA-pipeline:
 * [Conventions](https://github.com/ptl93/AEDA/wiki/Convention)
 * [Functions](https://github.com/ptl93/AEDA/wiki/Functions)
 * [Objects](https://github.com/ptl93/AEDA/wiki/Objects)
