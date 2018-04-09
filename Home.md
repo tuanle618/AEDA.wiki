@@ -27,7 +27,7 @@ The easiest way to start with AEDA is to follow our Tutorial
 
 ### **Tutorial**
 1) [Create a HTML Report with 1 click](https://github.com/ptl93/AEDA/wiki/Tutorial-1:-fastReport-and-openMLReport)
-2) Deploying an AEDA-Pipeline
+2) [Deploying an AEDA Pipeline](https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline)
 
 
 ***
