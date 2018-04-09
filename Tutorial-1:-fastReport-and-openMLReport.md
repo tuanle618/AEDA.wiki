@@ -8,7 +8,7 @@ The fast version of our reporting function can analyze a data set which is store
 `finishReport(data = iris, target = "Species")`
 
 
-The `fastReport(data, target = NULL, reports = c("Basic", "CatSum", "Corr", "NumSum", "Cluster", "MDS", "PCA", "FA"), ...)` function computes by default a full EDA report containing the reports:
+The `fastReport(data, target = NULL, ...)` function computes by default a full EDA report containing the reports:
 
 1. Basic Data Summary [always computed]
 2. Categorical Data Summary [only computed if at least 1 categorical variable is in the data set]
