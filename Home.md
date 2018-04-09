@@ -33,9 +33,14 @@ The easiest way to start with AEDA is to follow our Tutorial
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-1:-fastReport-and-openMLReport" target="_blank">Create a HTML Report with 1 click</a>
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline" target="_blank">Deploying an AEDA Pipeline</a>
 <ol>
-<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#basic target="_blank">Basic Data Summary</a> </li>
-<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#cat target="_blank">Categorical Data Summary</a></li>
-
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#basic" target="_blank">Basic Data Summary</a> </li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#cat" target="_blank">Categorical Data Summary</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#corr" target="_blank">Correlation Analysis</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#num" target="_blank">Numerical Data Summary</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#clust" target="_blank">Cluster Analysis</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#pca" target="_blank">Principal Component Analysis</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#mds" target="_blank">Multidimensional Scaling</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#fa" target="_blank">Exploratory Factor Analysis</a></li>
 </ol>
 </ol>
 
