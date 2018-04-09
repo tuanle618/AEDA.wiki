@@ -1,7 +1,7 @@
 Welcome to the AEDA wiki!
 
 # **Description**
-The purpose of this R package is to provide a flexible, fast and simple framework to conduct exploratory data analysis to create a final report.
+The purpose of this R package is to provide a flexible, fast and simple framework to conduct exploratory data analysis to create a final EDA report. It can create a report for a dataset which is stored in an R environment **and** create a report from the [openML R API](https://github.com/openml/openml-r).
 
 [Exploratory Data Analysis](https://en.wikipedia.org/wiki/Exploratory_data_analysis) is an approach to analyze data sets to summarize their main characteristics, often with visual methods.
 This process of diving into the data employs a variety of techniques in order to:
@@ -20,12 +20,14 @@ Since we want to automate the process of exploratory data analysis, but still wa
 * Fast 1 click way through a function `fastReport(dataset)` 
 * Execution of an **AEDA-Pipeline** from basic data summary until factor analysis, in which the user can modify parameters for each reporting "chunk".
 
+**Besides** the option of a `fastReport()` we included the [openML R API](https://github.com/openml/openml-r) in our package to create an EDA report through the call of `openMLReport()`. Further details will be explained in the tutorials.
+
 # **Tutorial**
 The easiest way to start with AEDA is to follow our Tutorial
 
 ### **Tutorial**
-* 1) Creating a fast HTML report with one line
-* 2) Deploying an AEDA-Pipeline
+1) [Create a HTML Report with 1 click](https://github.com/ptl93/AEDA/wiki/Tutorial-1:-fastReport-and-openMLReport)
+2) Deploying an AEDA-Pipeline
 
 
 ***
