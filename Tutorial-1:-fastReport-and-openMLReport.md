@@ -27,3 +27,13 @@ After executing `finishReport(data = iris, target = "Species")` you should see i
 **MainReport.rmd** and a subdirectory **Data_Report** which stores all reports (1-8). With `rmarkdown::render(MainReport.rmd)` (or open the file and click the "knitr" buttong if you use RStudio) you can create the HTML report. The MainReport.rmd file acts as a root file which calls its childs (in this case all report files 1-8) when rendering the final report. 
 If you want to change global settings (e.g add a specific [css styling](https://rmarkdown.rstudio.com/html_document_format.html)) or add text you can change add code/content in the MainReport.rmd file. 
 In addition to that the user is able to add content/code or modify the chunk options for the single report files (1-8) as well by simply modifying the single report*.rmd files in the subdirectory, e.g **Data_Report/BasicReport1.rmd**.
+
+### `openMLReport()`
+
+#### Code example:
+
+`openMLReport(data.id = iris)`
+
+The `openMLReport(data.id = integer(1), ...)` needs as input argument and integer value for a data set which is stored in the [openML database](https://docs.openml.org/#dataset-id-and-versions). Just like the `fastReport()` function all report objects (1-8) will be computed, if applicable with the available data types.
+The example above creates an EDA report for iris data set from the openML database. Note that the target is already saved within openML and does not need to be specified.
+
