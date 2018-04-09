@@ -17,7 +17,7 @@ Hence, EDA is often the first step into data analysis and one important part of 
 The package offers several EDA-steps which the user can execute with a few lines of code. Basically we cover univariate non-graphical and graphical method as well as multivariate non-graphical and graphical methods.
 
 Since we want to automate the process of exploratory data analysis, but still want to give the user freedom of choice with selecting the right algorithms for each EDA-step, there are two ways of creating an EDA-report.
-* Fast 1 click way through a function `fastReport(dataset)` 
+* **Fast 1 click** way through a function `fastReport(dataset)` 
 * Execution of an **AEDA-Pipeline** from basic data summary until factor analysis, in which the user can modify parameters for each reporting "chunk".
 
 **Besides** the option of a `fastReport()` we included the [openML R API](https://github.com/openml/openml-r) in our package to create an EDA report through the call of `openMLReport()`. Further details will be explained in the tutorials.
