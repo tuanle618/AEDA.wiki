@@ -14,6 +14,6 @@ Therefore we provide following functionalites:
 8. [**Exploratory Factor Analysis**](#fa)
 
 For all *analysis* steps (except) the basic data summary following steps should be executed in order to get an *analysis* into the final report:
-* `my.task = make*Task()`
-* `my.analysis = make*Analysis()`
-* `my.report = makeReport(my.analysis)`
+* `analysis.task = make*Task()`
+* `analysis.result = make*Analysis()`
+* `analysis.report = makeReport(analysis.result)`
