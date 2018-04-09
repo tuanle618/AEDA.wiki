@@ -24,6 +24,6 @@ This means that, for example if no categorical variable is in the data set, the 
 Note that with this call all default values for each report object will be used in order to create the final report.
 
 After executing `finishReport(data = iris, target = "Species")` you should see in your current directory a file called 
-**MainReport.rmd** and a subdirectory **Data_Report** which stores all reports (1-8). With `rmarkdown::render(MainReport.rmd)` you can create the HTML report. The MainReport.rmd file acts as a root file which calls its childs (in this case all report files 1-8) when rendering the final report. 
-If you want to change global settings (e.g add a specific [css styling](https://rmarkdown.rstudio.com/html_document_format.html))or add text you can change add code/content in the MainReport.rmd file. 
+**MainReport.rmd** and a subdirectory **Data_Report** which stores all reports (1-8). With `rmarkdown::render(MainReport.rmd)` (or open the file and click the "knitr" buttong if you use RStudio) you can create the HTML report. The MainReport.rmd file acts as a root file which calls its childs (in this case all report files 1-8) when rendering the final report. 
+If you want to change global settings (e.g add a specific [css styling](https://rmarkdown.rstudio.com/html_document_format.html)) or add text you can change add code/content in the MainReport.rmd file. 
 In addition to that the user is able to add content/code or modify the chunk options for the single report files (1-8) as well by simply modifying the single report*.rmd files in the subdirectory, e.g **Data_Report/BasicReport1.rmd**.
