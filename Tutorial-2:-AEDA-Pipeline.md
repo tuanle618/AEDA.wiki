@@ -18,7 +18,7 @@ For all *analysis* steps (except) the basic data summary following steps should 
 * `analysis.result = make*Analysis()`
 * `analysis.report = makeReport(analysis.result)`
 
-#### Data set
+#### 0) Data set
 In the following tutorial we will create an EDA report for the data set `VA`provided by the `MASS`-package.
 
 ```r 
