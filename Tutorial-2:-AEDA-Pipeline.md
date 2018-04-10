@@ -196,8 +196,8 @@ cluster.analysis.1 = makeClusterAnalysis(cluster.task.1)
 #create the first report
 cluster.report.1 = makeReport(cluster.analysis.1)
 
-#create the second task, hierarchical clustering with average linking
-cluster.task.2 = makeClusterTask(id = "iris", data = iris)
+#create the second task, model-based clustering 
+cluster.task.2 = makeClusterTask(id = "iris", data = iris, method = "cluster.mod")
 #compute the second analysis
 cluster.analysis.2 = makeClusterAnalysis(cluster.task.2)
 #create the second report
@@ -268,3 +268,30 @@ mds.task.2 = makeMDSTask(id = "veteran", data = VA, method = "isoMDS")
 mds.analysis.2 = makeMDSAnalysis(mds.task.2)
 #create the second report
 mds.report.2 = makeReport(mds.analysis.2)
+
+#compare the two methods
+mds.report.1$mds.analysis$mds.plot
+mds.report.2$mds.analysis$mds.plot
+``` 
+After a first glance the two methods barely differ in the resulting output:
+
+
+#### <a id="fa"></a> 8) Exploratory Factor Analysis
+
+The last report object which we provide in our package is the exploratory factor analysis. We can conduct the the analysis with the 3 function calls again. In the following we will compute a factor analysis with a "varimax" rotation.
+
+```r
+###8 - Exploratory Factor Analysis
+#create task
+fa.task = makeFATask(id = "veteran", data = VA,
+  rotate = "varimax", par.vals = list(max.iter = 40L))
+#compute analysis
+fa.result = makeFA(fa.task)
+#create report
+fa.report = makeReport(fa.result)
+
+#have a look at the results:
+psych::fa.diagram(fa.report$fa.result)
+``` 
+In this case it might be questionable if the factor analysis makes sense, but since we enable the user to choose between the 8 reports when executing the `AEDA` pipeline, the factor analysis can be excluded as well.
+
