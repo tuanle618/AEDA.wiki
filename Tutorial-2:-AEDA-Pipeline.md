@@ -12,6 +12,7 @@ Therefore we provide following functionalites:
 6. [**Principal Component Analysis**](#pca)
 7. [**Multidimensional Scaling Analysis**](#mds)
 8. [**Exploratory Factor Analysis**](#fa)
+9. [**Create the EDA-Report**](#finish)
 
 For all *analysis* steps (except) the basic data summary following steps should be executed in order to get an *analysis* into the final report:
 * `analysis.task = make*Task()`
@@ -140,6 +141,30 @@ multiplot(plotlist = cat.sum.report$cat.sum$plot.list, cols = 2L)
 ```
 Leading to the image:
 
+#### <a id="corr"></a> 3) Correlation Analysis
+Correlation describes the relationship between two features. Depending on the used method num and ordered features can be used in the analysis. The default option is to use all suitable features, but the user can specify which columns should be included. <br>
+The resulting correlation matrix is calculated with the `base::cor`
+```r
+###3 - Correlation Analysis
+
+#create the task
+corr.task = makeCorrTask(id = "veteran", data = VA)
+#compute the analysis
+corr.result = makeCorr(corr.task)
+#create the report
+corr.report = makeReport(corr.result)
+#default method is "pearson"
+corr.report$method
+#print the correlation matrix
+corr.report$corr.matrix 
+```
+The correlation report will create a circle shaped correlation plot:
+```r
+library(GGally)
+ggcorr(data = NULL, cor_matrix = corr.report$corr.matrix, 
+geom = "circle", nbreaks = 10)
+```
+
 #### <a id="num"></a> 4) Numeric Data Summary
 
 In the numeric data summary we create a numeric summary data.frame which provides several characteristics for each numeric column. Furthermore for each numeric column a boxplot, histogramm and kernel density plot will be created. In this case we will set a different bin size and alpha for the `geom_histogramm()` function of [ggplot2](http://ggplot2.tidyverse.org/reference/geom_histogram.html). 
@@ -165,7 +190,7 @@ multiplot(plotlist = num.sum.report$num.sum.var$stime[-1], cols = 2L)
 Leading to the image:
 
 #### <a id="clust"></a> 5) Cluster Analysis
-
+Cluster analysis is a unsupervised learning task, which mainly focuses on grouping a set of objects in such a way that objects in the same group (called a cluster) are more similar (in some sense) to each other than to those in other groups (clusters).
 Inspired by <a href="http://mlr-org.github.io/mlr-tutorial/devel/html/integrated_learners/index.html#cluster-analysis-9" target="_blank"> mlr's listed clustering algorithms</a> our packages provides following clustering methods:
 
 
@@ -213,7 +238,7 @@ multiplot(plotlist = list(kmeans = p1, modbased = p2), cols = 2L)
 Leading to the two cluster plots for the columns `stime` and `age`:
 
 #### <a id="pca"></a> 6) Principal Component Analysis
-
+Principial Component Analysis (PCA) is a dimensionality reduction method that uses an an orthogonal transformation to reduce a large set of (numeric) variables to a small set of (numeric) variables, called principal components, that still contain most of the information of the large set.
 In order to conduct a principal component analysis, like before simply create the report with the 3 functions:
 
 ```r
@@ -238,6 +263,9 @@ multiplot(plotlist = list(scree = pca.report$pca.result$plotlist$pca.scree,
 Leading to the following image:
 
 #### <a id="mds"></a> 7) Multidimensional Scaling Analysis
+Multidimensional scaling (MDS) is a visual representation of distances or dissimilarities between sets of objects.
+Objects that are more similar (or have shorter distances) are closer together on the graph than objects that are less similar (or have longer distances). 
+As well as interpreting dissimilarities as distances on a graph, MDS can also serve as a dimension reduction technique for high-dimensional data.
 
 Our MDS-report provides following MDS algorithms:
 
@@ -295,3 +323,11 @@ psych::fa.diagram(fa.report$fa.result)
 ``` 
 In this case it might be questionable if the factor analysis makes sense, but since we enable the user to choose between the 8 reports when executing the `AEDA` pipeline, the factor analysis can be excluded as well.
 
+#### <a id="finish"></a> 9) Create the EDA Report
+Until now we have computed several `report*` objects. Now it is time to combine them all in a final report. This can be done via:
+
+```r
+###9 - create the final EDA HTML-report
+finishReport(basic.report, cat.sum.report, num.sum.report, cluster.report,
+  pca.report, mds.report, fa.report)
+``` 
