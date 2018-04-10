@@ -5,7 +5,7 @@ For the sake of clarity we will explain additionally functions, which are called
 
 * [`make*Task`](https://github.com/ptl93/AEDA/wiki/Functions#maketask-1)
 * [`make*`](https://github.com/ptl93/AEDA/wiki/Functions#make)
-* [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport)
+* [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#make*report)
 * [`generate*`](https://github.com/ptl93/AEDA/wiki/Functions#generate)
 * [`write*`](https://github.com/ptl93/AEDA/wiki/Functions#write)
 * [`finishReport`](https://github.com/ptl93/AEDA/wiki/Functions#finishReport)
