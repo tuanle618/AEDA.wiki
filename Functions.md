@@ -14,7 +14,6 @@ For the sake of clarity we will explain additionally functions, which are called
 Makes a Task of specific type. 
 
 **Arguments:**
-
 * `data`: Data set which needs to be analyzed
 * `target`: The target of the analysis.
 
@@ -30,7 +29,6 @@ Depending on the type:
 Calculates the data for this specific task. Example: `makeCorr(corr.task)` will calculate the correlation Matrix for given features,  `makePCA(pca.task)` will calculate the PCA and generate ggplot objects in the returned object.
 
 **Arguments:**  
-
 * [`*Task`](https://github.com/ptl93/AEDA/wiki/Objects#task-1)
 * `...`
 
@@ -51,9 +49,8 @@ Instead of calling the analysis-specific `make*Report()` function, the user can 
 
 ## generate*
 These functions will generate code which will be placed in the rmd-files. This function will be called inside the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function. 
- 
-**Arguments:**  
 
+**Arguments:**  
 * [`*Obj`](https://github.com/ptl93/AEDA/wiki/Objects#obj)
 * `report.id`: This id comes from the [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#makereport) function and is used/needed to access the right information in the rmd-file.
 * `...`
@@ -61,8 +58,10 @@ These functions will generate code which will be placed in the rmd-files. This f
 **Return Value:**
 * [PlotCode](https://github.com/ptl93/AEDA/wiki/Objects#plotcode)
 
-## write*
-These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files.  
+## write*Report
+These functions will use objects and additional information to create rmd-files and or write code inside the rmd-files. 
+The user will not call this functions, since the `finishReport()` function will call the `write*Report`function to the handed report objects to `finishReport()`. 
+
 **Arguments:**
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report)
 * `...`
@@ -77,7 +76,6 @@ This function writes the MainReport.rmd file and corrensponding child rmd files.
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report) - objects
 * `sub.dir = "\Data_Report"`
 * `save.mode = TRUE`
-
 
 **Return Value:**
 * Returns `NULL`.
