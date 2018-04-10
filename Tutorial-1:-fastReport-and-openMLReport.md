@@ -5,15 +5,15 @@ The fast version of our reporting function can analyze a data set which is store
 
 #### Code example:
 
-``` 
+``` r
 #load data into workspace
 data("iris")
 #create the final EDA report
-finishReport(data = iris, target = "Species")
+fastReport(data = iris, target = "Species")
 ```
 
 
-The `fastReport(data, target = NULL, ...)` function computes by default a full EDA report containing the reports:
+The ``` fastReport(data, target = NULL, ...) ``` function computes by default a full EDA report containing the reports:
 
 1. Basic Data Summary [always computed]
 2. Categorical Data Summary [only computed if at least 1 categorical variable is in the data set]
@@ -37,7 +37,9 @@ In addition to that the user is able to add content/code or modify the chunk opt
 
 #### Code example:
 
-`openMLReport(data.id = iris)`
+``` r 
+openMLReport(data.id = iris)
+```
 
 The `openMLReport(data.id = integer(1), ...)` needs as input argument and integer value for a data set which is stored in the [openML database](https://docs.openml.org/#dataset-id-and-versions). Just like the `fastReport()` function all report objects (1-8) will be computed, if applicable with the available data types.
 The example above creates an EDA report for iris data set from the openML database. Note that the target is already saved within openML and does not need to be specified.
