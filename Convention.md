@@ -8,7 +8,7 @@ Every title describes what the name of a function implies for its functionalaty.
 * [plot* Functions](https://github.com/ptl93/AEDA/wiki/Convention#plot-functions)
 * [write* Functions](https://github.com/ptl93/AEDA/wiki/Convention#write-functions)
 * [Objects](https://github.com/ptl93/AEDA/wiki/Convention/Convention#objects)
-* [finishReport](https://github.com/ptl93/AEDA/wiki/Convention#finishreport)
+* [Final Report](https://github.com/ptl93/AEDA/wiki/Convention#final-report)
 ***
 ### `make*` Functions
 These functions most likely takes a S3-Object and some additional informations as input. They will always return a new S3-Object.
@@ -37,5 +37,12 @@ These functions will use objects and additional information to create rmd-files 
 Objects will be named like Functions but starting with a capital letter: `AnExampleObject`
 
 ***
-### `finishReport`
-This function takes as arguments several report objects, which are either created by `make*Report()` or `makeReport()`and eventually create the needed .rmd files for rendering the final EDA report.
+### `Final Report`
+In our package we provide two ways to create a full EDA report.  
+
+#### Way 1
+Conducting an `AEDA`-Pipeline the functions listed above. In general creating a with `make*Task`, computing the result with `make*` and finally the report objects `make*Report`/`makeReport()`. The created report objects are then handed over to `finishReport()`.
+
+#### Way 2
+* `fastReport(data, target, ...)`  : to create a fast report without conducting the `AEDA`-Pipeline.
+* `openMLReport(data.id, ...)` : to create a fast report for a data set in the openML database.
