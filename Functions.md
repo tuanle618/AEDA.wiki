@@ -3,12 +3,14 @@ In the following we want to explain our functionalities.
 If you want to conduct the `AEDA`-Pipeline you need to call the first three kind of functions:  
 For the sake of clarity we will explain additionally functions, which are called in the main body of the three functions.
 
-* [`make*Task`](https://github.com/ptl93/AEDA/wiki/Functions#maketask-1)
+* [`make*Task`](https://github.com/ptl93/AEDA/wiki/Functions#maketask)
 * [`make*`](https://github.com/ptl93/AEDA/wiki/Functions#make)
 * [`make*Report`](https://github.com/ptl93/AEDA/wiki/Functions#make*report)
 * [`generate*`](https://github.com/ptl93/AEDA/wiki/Functions#generate)
 * [`write*`](https://github.com/ptl93/AEDA/wiki/Functions#write)
-* [`finishReport`](https://github.com/ptl93/AEDA/wiki/Functions#finishReport)
+* [`finishReport`](https://github.com/ptl93/AEDA/wiki/Functions#finishreport)
+* [`fastReport`](https://github.com/ptl93/AEDA/wiki/Functions#fastreport)
+* [`openMLReport`](https://github.com/ptl93/AEDA/wiki/Functions#openmlreport)
 
 ## make*Task
 Makes a Task of specific type. 
@@ -76,6 +78,32 @@ This function writes the MainReport.rmd file and corrensponding child rmd files.
 * [`*Report`](https://github.com/ptl93/AEDA/wiki/Objects#report) - objects
 * `sub.dir = "\Data_Report"`
 * `save.mode = TRUE`
+
+**Return Value:**
+* Returns `NULL`.
+
+## fastReport
+This function writes the MainReport.rmd file and corrensponding child rmd files directly without conducting the `AEDA`-Pipeline.  
+Finally all .rmd childs are organized into the MainReort.rmd .
+
+**Arguments:**
+* `data` : data set, which is is stored in R workspace
+* `sub.dir = "\Data_Report"`
+* `save.mode = TRUE`
+* `...` : a list of report objects. By default this functions calls all reports, beginning from basic data summary until exploratory factor analysis, if applicable.
+
+**Return Value:**
+* Returns `NULL`.
+
+## openMLReport
+This function writes the MainReport.rmd file and corrensponding child rmd files without conducting the `AEDA`-Pipeline. The difference between `openMLReport` and `fastReport` is that the first gets the data from the openML database instead of a data set, which is stored in the current R-workspace.  
+Finally all .rmd childs are organized into the MainReort.rmd .
+
+**Arguments:**
+* `data.id` : data set id from openML database.
+* `sub.dir = "\Data_Report"`
+* `save.mode = TRUE`
+* `...` : a list of report objects. By default this functions calls all reports, beginning from basic data summary until exploratory factor analysis, if applicable.
 
 **Return Value:**
 * Returns `NULL`.
