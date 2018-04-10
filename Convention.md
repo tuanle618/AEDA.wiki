@@ -7,13 +7,14 @@ Every title describes what the name of a function implies for its functionalaty.
 * [rmd*Plot Functions](https://github.com/ptl93/AEDA/wiki/Convention#rmdplot-functions)
 * [plot* Functions](https://github.com/ptl93/AEDA/wiki/Convention#plot-functions)
 * [write* Functions](https://github.com/ptl93/AEDA/wiki/Convention#write-functions)
+* [finishReport Functions](https://github.com/ptl93/AEDA/wiki/Convention#finish-report)
 * [Objects](https://github.com/ptl93/AEDA/wiki/Convention/Convention#objects)
 ***
 ### `make*` Functions
 These functions most likely takes a S3-Object and some additional informations as input. They will always return a new S3-Object.
 
 ### `make*Report` Functions
-These functions are like the normale make functions but should be the last make function before the you use the write function.
+These functions are like the normal make functions but should be the last make function before the you use the write function. In addition to the several `make*Report` functions we included a S3-Method `makeReport()`which calls the specific `make*Report()`, for more user-friendliness.
 
 ***
 ### `generate*` Functions
@@ -35,4 +36,6 @@ These functions will use objects and additional information to create rmd-files 
 ### `Objects`
 Objects will be named like Functions but starting with a capital letter: `AnExampleObject`
 
-
+***
+### `finishReport`
+This function takes argument severeal report objects, which are either created by `make*Report()` or `makeReport()`and create the needed .rmd files for rendering the final EDA report.
