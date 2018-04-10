@@ -328,6 +328,7 @@ Until now we have computed several `report*` objects. Now it is time to combine 
 
 ```r
 ###9 - create the final EDA HTML-report
-finishReport(basic.report, cat.sum.report, num.sum.report, cluster.report,
-  pca.report, mds.report, fa.report)
+finishReport(basic.report, cat.sum.report, corr.report, num.sum.report,
+  cluster.report.1, cluster.report.2, pca.report,
+  mds.report.1, mds.report.2, fa.report)
 ``` 
