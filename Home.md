@@ -26,9 +26,6 @@ Since we want to automate the process of exploratory data analysis, but still wa
 The easiest way to start with AEDA is to follow our Tutorial
 
 ### **Tutorial**
-1) [Create a HTML Report with 1 click](https://github.com/ptl93/AEDA/wiki/Tutorial-1:-fastReport-and-openMLReport)
-2) [Deploying an AEDA Pipeline](https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline)
-
 <ol>
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-1:-fastReport-and-openMLReport" target="_blank">Create a HTML Report with 1 click</a>
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline" target="_blank">Deploying an AEDA Pipeline</a>
@@ -48,7 +45,7 @@ The easiest way to start with AEDA is to follow our Tutorial
 ***
 
 # **Coding Stucture**
-The following links cover the general coding structure and object declaration for our EDA-pipeline:
+The following links cover the general coding structure and object declaration for our AEDA-pipeline:
 * [Conventions](https://github.com/ptl93/AEDA/wiki/Convention)
 * [Functions](https://github.com/ptl93/AEDA/wiki/Functions)
 * [Objects](https://github.com/ptl93/AEDA/wiki/Objects)
