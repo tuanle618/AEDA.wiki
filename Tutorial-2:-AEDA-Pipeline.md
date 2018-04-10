@@ -6,8 +6,8 @@ Our pipeline contains the following report types:
 Therefore we provide following functionalites:
 1. [**Basic Data Summary**](#basic)
 2. [**Categorical Data Summary**](#cat)
-2. [**Correlation Analysis**](#corr)
-4. [**Numeric Data Summary**](#num)
+3. [**Numeric Data Summary**](#num)
+4. [**Correlation Analysis**](#corr)
 5. [**Cluster Analysis**](#clust)
 6. [**Principal Component Analysis**](#pca)
 7. [**Multidimensional Scaling Analysis**](#mds)
@@ -88,7 +88,8 @@ basic.report.2$na.summary
 #Printing ggplot object according to number of missing values: 
 ```
 The last two print lines opens the 2 plots mentioned in the "Plots-Section" if you use RStudio, leading to the following images:
-
+![na1](https://github.com/ptl93/AEDA/blob/master/man/tutorial/1_basic_NAplot1.png)
+![na2](https://github.com/ptl93/AEDA/blob/master/man/tutorial/1_basic_NAPlot2.png)
 
 #### <a id="cat"></a> 2) Categorical Data Summary
 
@@ -140,12 +141,39 @@ multiplot(plotlist = cat.sum.report$cat.sum$plot.list, cols = 2L)
 #will display a plot in RStudio plots-panel
 ```
 Leading to the image:
+![catsumbarplot](https://github.com/ptl93/AEDA/blob/master/man/tutorial/2_catSum_StackedBarPlot.png)
 
-#### <a id="corr"></a> 3) Correlation Analysis
+#### <a id="num"></a> 3) Numeric Data Summary
+
+In the numeric data summary we create a numeric summary data.frame which provides several characteristics for each numeric column. Furthermore for each numeric column a boxplot, histogramm and kernel density plot will be created. In this case we will set a different bin size and alpha for the `geom_histogramm()` function of [ggplot2](http://ggplot2.tidyverse.org/reference/geom_histogram.html). 
+In order to get the numeric report the user must run following functions: 
+
+```r 
+###3 - Numeric Data Summary
+#create task
+num.sum.task = makeNumSumTask(id = "veteran", data = VA, target = "status",
+  geom.hist.args = list(bins = 25L, alpha = 0.5))
+#compute analysis
+num.sum = makeNumSum(num.sum.task)
+#create report
+num.sum.report = makeReport(num.sum)
+
+#look into the created infos about the categorical variables
+#numeric summary dataframe 
+num.sum.report$num.sum.df
+#histogramm, kernel density, boxplot for stime variable
+multiplot(plotlist = num.sum.report$num.sum.var$stime[-1], cols = 2L)
+#will display a plot in RStudio plots-panel
+```
+Leading to the image:
+
+![numsumplotVar](https://github.com/ptl93/AEDA/blob/master/man/tutorial/3_numSum_PlotVar.png)
+
+#### <a id="corr"></a> 4) Correlation Analysis
 Correlation describes the relationship between two features. Depending on the used method num and ordered features can be used in the analysis. The default option is to use all suitable features, but the user can specify which columns should be included. <br>
 The resulting correlation matrix is calculated with the `base::cor`
 ```r
-###3 - Correlation Analysis
+###4 - Correlation Analysis
 
 #create the task
 corr.task = makeCorrTask(id = "veteran", data = VA)
@@ -164,30 +192,7 @@ library(GGally)
 ggcorr(data = NULL, cor_matrix = corr.report$corr.matrix, 
 geom = "circle", nbreaks = 10)
 ```
-
-#### <a id="num"></a> 4) Numeric Data Summary
-
-In the numeric data summary we create a numeric summary data.frame which provides several characteristics for each numeric column. Furthermore for each numeric column a boxplot, histogramm and kernel density plot will be created. In this case we will set a different bin size and alpha for the `geom_histogramm()` function of [ggplot2](http://ggplot2.tidyverse.org/reference/geom_histogram.html). 
-In order to get the numeric report the user must run following functions: 
-
-```r 
-###4 - Numeric Data Summary
-#create task
-num.sum.task = makeNumSumTask(id = "veteran", data = VA, target = "status",
-  geom.hist.args = list(bins = 25L, alpha = 0.5))
-#compute analysis
-num.sum = makeNumSum(num.sum.task)
-#create report
-num.sum.report = makeReport(num.sum)
-
-#look into the created infos about the categorical variables
-#numeric summary dataframe 
-num.sum.report$num.sum.df
-#histogramm, kernel density, boxplot for stime variable
-multiplot(plotlist = num.sum.report$num.sum.var$stime[-1], cols = 2L)
-#will display a plot in RStudio plots-panel
-```
-Leading to the image:
+![corrplot](https://github.com/ptl93/AEDA/blob/master/man/tutorial/X_corrPlot.png)
 
 #### <a id="clust"></a> 5) Cluster Analysis
 Cluster analysis is a unsupervised learning task, which mainly focuses on grouping a set of objects in such a way that objects in the same group (called a cluster) are more similar (in some sense) to each other than to those in other groups (clusters).
@@ -236,6 +241,7 @@ multiplot(plotlist = list(kmeans = p1, modbased = p2), cols = 2L)
 #will display a plot in RStudio plots-panel
 ``` 
 Leading to the two cluster plots for the columns `stime` and `age`:
+![clusterCompare](https://github.com/ptl93/AEDA/blob/master/man/tutorial/4_clusterCompareMethods.png)
 
 #### <a id="pca"></a> 6) Principal Component Analysis
 Principial Component Analysis (PCA) is a dimensionality reduction method that uses an an orthogonal transformation to reduce a large set of (numeric) variables to a small set of (numeric) variables, called principal components, that still contain most of the information of the large set.
@@ -259,8 +265,8 @@ multiplot(plotlist = list(scree = pca.report$pca.result$plotlist$pca.scree,
   scatter = pca.report$pca.result$plotlist$pca.scatter.1), cols = 2L)
 #will display a plot in RStudio plots-panel 
 ```
-
 Leading to the following image:
+![pcaplot](https://github.com/ptl93/AEDA/blob/master/man/tutorial/5_PCAPlot.png)
 
 #### <a id="mds"></a> 7) Multidimensional Scaling Analysis
 Multidimensional scaling (MDS) is a visual representation of distances or dissimilarities between sets of objects.
@@ -302,7 +308,8 @@ mds.report.1$mds.analysis$mds.plot
 mds.report.2$mds.analysis$mds.plot
 ``` 
 After a first glance the two methods barely differ in the resulting output:
-
+![mds1](https://github.com/ptl93/AEDA/blob/master/man/tutorial/6_classicalMDS.png)
+![mds2](https://github.com/ptl93/AEDA/blob/master/man/tutorial/6_isoMDS.png)
 
 #### <a id="fa"></a> 8) Exploratory Factor Analysis
 
@@ -322,6 +329,7 @@ fa.report = makeReport(fa.result)
 psych::fa.diagram(fa.report$fa.result)
 ``` 
 In this case it might be questionable if the factor analysis makes sense, but since we enable the user to choose between the 8 reports when executing the `AEDA` pipeline, the factor analysis can be excluded as well.
+![faplot](https://github.com/ptl93/AEDA/blob/master/man/tutorial/8_FAplot.png)
 
 #### <a id="finish"></a> 9) Create the EDA Report
 Until now we have computed several `report*` objects. Now it is time to combine them all in a final report. This can be done via:
@@ -332,3 +340,10 @@ finishReport(basic.report, cat.sum.report, corr.report, num.sum.report,
   cluster.report.1, cluster.report.2, pca.report,
   mds.report.1, mds.report.2, fa.report)
 ``` 
+
+As a final result you will find a **MainReport.rmd** file in your current working directory. Furthermore a subdirectory **Data_Report/** will be created, which stores all created .rmd files from step 1-8 and the corresponding report-objects, saved as .rds file :
+
+<img src="https://github.com/ptl93/AEDA/blob/master/man/tutorial/pipelineChild.PNG" width="650" height="500" />
+
+To create the final report, simply run ```rmarkdown::knitr("MainReport.rmd")``` in order to create the final report as HTML file.  
+You can find the created report from this tutorial in our repository [here](https://github.com/ptl93/AEDA/blob/master/man/tutorial/MainReport_tutorialPipeline.html).
