@@ -18,6 +18,22 @@ For all *analysis* steps (except) the basic data summary following steps should 
 * `analysis.result = make*Analysis()`
 * `analysis.report = makeReport(analysis.result)`
 
+#### Data set
+In the following tutorial we will create an EDA report for the data set `VA`provided by the `MASS`-package.
+
+```r 
+library(AEDA)
+data(VA)
+#convert the status column as factor for tutorial
+VA$status = as.factor(VA$status)
+data.types = getDataType(VA, target = "status")
+data.types
+#X-Variables: stime, treat, age, Karn, diag.time, cell, prior
+#Target: status
+#Numeric Variables: stime, age, Karn, diag.time
+#Categorical Variables: status, treat, cell, prior
+```
+
 #### <a id="basic"></a> 1) Basic Data Summary
 
 In the basic data summary column-types like `integer`, `numeric`, or `character` etc. will be identified and according to each type accumulated. In addition to that the basic data summary contains a missing value summary such as listing column which contains `NAs` with absolute and percentage amount. An example will be display with this code snippet:
@@ -72,3 +88,183 @@ basic.report.2$na.summary
 ```
 The last two print lines opens the 2 plots mentioned in the "Plots-Section" if you use RStudio, leading to the following images:
 
+
+#### <a id="cat"></a> 2) Categorical Data Summary
+
+In the categorical data summary 1-D frequency tables and 2-D contingency tables for categorical variables will be calculated. In addition to that, the internal function `plotBar()`from our package computes a `ggplot` for all categorical variables. The user is able to modify the `geom_bar()` arguments if wanted in within the task initialized by `makeCatSumTask()`.
+For more Information look at `?makeCatSumTask`. <br> 
+In this example we will modify the barplots to be <a href="https://www.r-graph-gallery.com/stacked-barplot/" target="_blank">stacked barplots</a>.
+
+```r 
+### 2 - Categorical Data Summary
+#create task
+cat.sum.task = makeCatSumTask(id = "veteran", data = VA, target = "status",
+  position = "stack")
+#compute analysis
+cat.sum = makeCatSum(cat.sum.task)
+#create report
+cat.sum.report = makeReport(cat.sum)
+
+#look into the created infos about the categorical variables
+#e.g 2-D contingecy table
+cat.sum.report$cat.sum$contg.list
+#[[1]]
+#     treat
+#status   1   2 Sum
+#0        5   4   9
+#1       64  64 128
+#Sum     69  68 137
+
+#[[2]]
+#      cell
+#status   1   2   3   4 Sum
+#0        4   3   1   1   9
+#1       31  45  26  26 128
+#Sum     35  48  27  27 137
+
+##....
+##....
+
+#[[6]]
+#    prior
+#cell    0  10 Sum
+#1      21  14  35
+#2      37  11  48
+#3      22   5  27
+#4      17  10  27
+#Sum    97  40 137
+
+#created plots through provided multiplot function to arrange ggplots into a grid
+multiplot(plotlist = cat.sum.report$cat.sum$plot.list, cols = 2L) 
+#will display a plot in RStudio plots-panel
+```
+Leading to the image:
+
+#### <a id="num"></a> 4) Numeric Data Summary
+
+In the numeric data summary we create a numeric summary data.frame which provides several characteristics for each numeric column. Furthermore for each numeric column a boxplot, histogramm and kernel density plot will be created. In this case we will set a different bin size and alpha for the `geom_histogramm()` function of [ggplot2](http://ggplot2.tidyverse.org/reference/geom_histogram.html). 
+In order to get the numeric report the user must run following functions: 
+
+```r 
+###4 - Numeric Data Summary
+#create task
+num.sum.task = makeNumSumTask(id = "veteran", data = VA, target = "status",
+  geom.hist.args = list(bins = 25L, alpha = 0.5))
+#compute analysis
+num.sum = makeNumSum(num.sum.task)
+#create report
+num.sum.report = makeReport(num.sum)
+
+#look into the created infos about the categorical variables
+#numeric summary dataframe 
+num.sum.report$num.sum.df
+#histogramm, kernel density, boxplot for stime variable
+multiplot(plotlist = num.sum.report$num.sum.var$stime[-1], cols = 2L)
+#will display a plot in RStudio plots-panel
+```
+Leading to the image:
+
+#### <a id="clust"></a> 5) Cluster Analysis
+
+Inspired by <a href="http://mlr-org.github.io/mlr-tutorial/devel/html/integrated_learners/index.html#cluster-analysis-9" target="_blank"> mlr's listed clustering algorithms</a> our packages provides following clustering methods:
+
+
+1. For Hierarchical Clustering:
+ + <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html" target="_blank">Classical hierarchical clustering</a>
+ + <a href="https://www.rdocumentation.org/packages/cluster/versions/2.0.6/topics/agnes" target="_blank">Agglomerative nesting</a>
+ + <a href="https://www.rdocumentation.org/packages/cluster/versions/2.0.7/topics/diana" target="_blank">Divisive analysis</a>
+ 
+2. For Partitioning Clustering:
+ + <a href="https://www.rdocumentation.org/packages/stats/versions/3.4.3/topics/kmeans" target="_blank">K-nearest-neighbors</a>
+ + <a href="https://www.rdocumentation.org/packages/kernlab/versions/0.9-25/topics/kkmeans" target="_blank">Kernel K-means</a>
+ + <a href="https://www.rdocumentation.org/packages/cluster/versions/2.0.7/topics/pam" target="_blank">Partioning around medoids</a>
+ 
+3. For Model-Based Clustering:
+ + <a href="https://www.rdocumentation.org/packages/dbscan/versions/1.0-0/topics/dbscan" target="_blank">Density-based spatial clustering</a>
+ + <a href="https://www.rdocumentation.org/packages/mclust/versions/5.4/topics/Mclust" target="_blank">Model-based clustering</a>
+
+By default in the cluster analysis **k-means** clustering will be computed on the numeric columns of a dataset. 
+
+Since we want use a partition cluster methods as well as model-based cluster algorithm, we can simply 2 cluster reports with following code:
+
+```r 
+###5 - Cluster Analysis
+#create the first task, default k-means
+cluster.task.1 = makeClusterTask(id = "iris", data = iris)
+#compute the first analysis
+cluster.analysis.1 = makeClusterAnalysis(cluster.task.1)
+#create the first report
+cluster.report.1 = makeReport(cluster.analysis.1)
+
+#create the second task, hierarchical clustering with average linking
+cluster.task.2 = makeClusterTask(id = "iris", data = iris)
+#compute the second analysis
+cluster.analysis.2 = makeClusterAnalysis(cluster.task.2)
+#create the second report
+cluster.report.2 = makeReport(cluster.analysis.2)
+
+#compare clusters for kmeans and model-based with respect to "stime" and "age" 
+p1 = cluster.report.1$cluster.analysis$comb.cluster.list[[1]]$cluster.plot
+p2 = cluster.report.2$cluster.analysis$comb.cluster.list[[1]]$cluster.plot
+
+multiplot(plotlist = list(kmeans = p1, modbased = p2), cols = 2L)
+#will display a plot in RStudio plots-panel
+``` 
+Leading to the two cluster plots for the columns `stime` and `age`:
+
+#### <a id="pca"></a> 6) Principal Component Analysis
+
+In order to conduct a principal component analysis, like before simply create the report with the 3 functions:
+
+```r
+###6 - Principal Component Analysis
+#create the task
+pca.task = makePCATask(id = "veteran", data = VA, target = "status")
+#compute the analysis
+pca.result = makePCA(pca.task)
+#create the report
+pca.report = makeReport(pca.result)
+
+#extract standard deviations for each principal component
+pca.report$pca.result$pca.result$sdev
+#[1] 158.00694  18.66417  10.71397  10.10507
+
+#show scree- and scatterplot:
+multiplot(plotlist = list(scree = pca.report$pca.result$plotlist$pca.scree,
+  scatter = pca.report$pca.result$plotlist$pca.scatter.1), cols = 2L)
+#will display a plot in RStudio plots-panel 
+```
+
+Leading to the following image:
+
+#### <a id="mds"></a> 7) Multidimensional Scaling Analysis
+
+Our MDS-report provides following MDS algorithms:
+
+1. For Metric Scaling:
+ + <a href="https://www.rdocumentation.org/packages/stats/versions/3.4.3/topics/cmdscale" target="_blank">Classical multidimensional scaling</a>
+ + <a href="https://www.rdocumentation.org/packages/vegan/versions/2.4-2/topics/wcmdscale" target="_blank">Weighted classical multidimensional scaling</a>
+ + <a href="https://cran.r-project.org/web/packages/smacof/vignettes/smacof.pdf" target="_blank">Multidimensional scaling on a symmetric dissimilarity matrix using SMACOF</a>
+ 
+2. For Non-Metric Scaling:
+ + <a href="https://www.rdocumentation.org/packages/MASS/versions/7.3-47/topics/isoMDS" target="_blank">Kruskal's Non-metric Multidimensional Scaling</a>
+ + <a href="https://www.rdocumentation.org/packages/cluster/versions/2.0.7/topics/pam" target="_blank">Sammon's Non-Linear Mapping</a>
+
+Our default is to call a classical mds with `cmdscale()`. In the following we will call a classical mds and compare it with a non-metric methods like Kruksal's non-metric mds `isoMDS()` :
+ 
+``` r
+###7 - Multidimensional Scaling Analysis
+
+#create the first task
+mds.task.1 = makeMDSTask(id = "veteran", data = VA)
+#compute the first analysis
+mds.analysis.1 = makeMDSAnalysis(mds.task.1)
+#create the first report
+mds.report.1 = makeReport(mds.analysis.1)
+
+#create the second task
+mds.task.2 = makeMDSTask(id = "veteran", data = VA, method = "isoMDS")
+#compute the second analysis
+mds.analysis.2 = makeMDSAnalysis(mds.task.2)
+#create the second report
+mds.report.2 = makeReport(mds.analysis.2)
