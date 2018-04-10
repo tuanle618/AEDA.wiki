@@ -38,6 +38,7 @@ The easiest way to start with AEDA is to follow our Tutorial
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#pca" target="_blank">Principal Component Analysis</a></li>
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#mds" target="_blank">Multidimensional Scaling</a></li>
 <li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#fa" target="_blank">Exploratory Factor Analysis</a></li>
+<li> <a href="https://github.com/ptl93/AEDA/wiki/Tutorial-2:-AEDA-Pipeline#finish" target="_blank">Create the EDA Report</a></li>
 </ol>
 </ol>
 
