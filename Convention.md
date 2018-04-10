@@ -7,8 +7,8 @@ Every title describes what the name of a function implies for its functionalaty.
 * [rmd*Plot Functions](https://github.com/ptl93/AEDA/wiki/Convention#rmdplot-functions)
 * [plot* Functions](https://github.com/ptl93/AEDA/wiki/Convention#plot-functions)
 * [write* Functions](https://github.com/ptl93/AEDA/wiki/Convention#write-functions)
-* [finishReport Functions](https://github.com/ptl93/AEDA/wiki/Convention#finish-report)
 * [Objects](https://github.com/ptl93/AEDA/wiki/Convention/Convention#objects)
+* [finishReport](https://github.com/ptl93/AEDA/wiki/Convention#finishreport)
 ***
 ### `make*` Functions
 These functions most likely takes a S3-Object and some additional informations as input. They will always return a new S3-Object.
