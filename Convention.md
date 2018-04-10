@@ -38,4 +38,4 @@ Objects will be named like Functions but starting with a capital letter: `AnExam
 
 ***
 ### `finishReport`
-This function takes argument severeal report objects, which are either created by `make*Report()` or `makeReport()`and create the needed .rmd files for rendering the final EDA report.
+This function takes as arguments several report objects, which are either created by `make*Report()` or `makeReport()`and eventually create the needed .rmd files for rendering the final EDA report.
