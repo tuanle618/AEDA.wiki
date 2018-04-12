@@ -345,5 +345,5 @@ As a final result you will find a **MainReport.rmd** file in your current workin
 
 <img src="https://github.com/ptl93/AEDA/blob/master/man/tutorial/pipelineChild.PNG" width="650" height="500" />
 
-To create the final report, simply run ```rmarkdown::knitr("MainReport.rmd")``` in order to create the final report as HTML file.  
+To create the final report, simply run ```rmarkdown::render("MainReport.rmd")``` in order to create the final report as HTML file.  
 You can find the created report from this tutorial in our repository [here](https://github.com/ptl93/AEDA/blob/master/man/tutorial/MainReport_tutorialPipeline.html).
