@@ -41,7 +41,7 @@ Objects will be named like Functions but starting with a capital letter: `AnExam
 In our package we provide two ways to create a full EDA report.  
 
 #### Way 1
-Conducting an `AEDA`-Pipeline the functions listed above. In general creating a with `make*Task`, computing the result with `make*` and finally the report objects `make*Report`/`makeReport()`. The created report objects are then handed over to `finishReport()`. Since sometimes the user wants to modify some report, like correlation, cluster and numeric, but other reports should be computed with its default values, instead of calling the `AEDA`-Pipeline with make*Task, make*, makeReport, there is a shortcut create*Report for it.
+Conducting an `AEDA`-Pipeline the functions listed above. In general creating a with `make*Task`, computing the result with `make*` and finally the report objects `make*Report`/`makeReport()`. The created report objects are then handed over to `finishReport()`. Since sometimes the user wants to modify some report, like correlation, cluster and numeric, but other reports should be computed with its default values, instead of calling the `AEDA`-Pipeline with `make*Task()`, `make*()`, `makeReport()`, there is a shortcut `create*Report()` for it.
 
 #### Way 2
 * `fastReport(data, target, ...)`  : to create a fast report without conducting the `AEDA`-Pipeline.
